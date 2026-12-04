@@ -96,9 +96,10 @@ a { color: inherit; }
 .hero {
   background-color: var(--anthracite);
   background-image:
-    linear-gradient(to right, rgb(255 255 255 / .045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / .045) 1px, transparent 1px);
-  background-size: 64px 64px;
+    linear-gradient(90deg, rgb(20 23 26 / .92) 0%, rgb(20 23 26 / .78) 55%, rgb(20 23 26 / .55) 100%),
+    url("https://www.sas-fcb.com/s/cc_images/teaserbox_2499696671.jpg");
+  background-size: cover;
+  background-position: center;
   color: var(--clair);
   padding-block: clamp(64px, 10vw, 128px) clamp(48px, 6vw, 72px);
 }
