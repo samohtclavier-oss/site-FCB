@@ -311,7 +311,7 @@ a { color: inherit; }
 @keyframes entree { from { opacity: 0; transform: translateY(12px); } }
 
 /* Page entreprise */
-.principles { list-style: none; padding: 0; margin: 48px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 40px 40px; }
+.principles { list-style: none; padding: 0; margin: 48px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 40px 64px; }
 .principles li { border-top: 3px solid var(--orange); padding-top: 20px; }
 .principles h3 { font-size: 1.3125rem; font-weight: 700; }
 .principles p { margin-top: 10px; color: var(--acier); }
