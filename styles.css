@@ -236,3 +236,76 @@ a { color: inherit; }
 .page-text { max-width: 72ch; }
 .page-text h2 { font-size: 1.5rem; margin-top: 40px; }
 .page-text p { margin-top: 12px; }
+
+/* Liens qui couvrent toute la ligne ou la carte */
+.trades li, .projects li { position: relative; }
+.stretch { text-decoration: none; color: inherit; }
+.stretch::after { content: ""; position: absolute; inset: 0; }
+.trades li { transition: background-color .2s; }
+.trades li:hover { background: #F5F3EF; }
+.trades li:hover h3, .projects li:hover .p-name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.projects .p-img { transition: filter .25s; }
+.projects li:hover .p-img { filter: brightness(1.08); }
+.trades h3::after { content: " ›"; color: var(--orange); }
+
+/* Menu : page en cours */
+.site-menu a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; text-decoration-color: #F08A5D; }
+
+/* Pages intérieures */
+.page-hero {
+  background-color: var(--anthracite);
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / .045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / .045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  color: var(--clair); padding-block: clamp(48px, 8vw, 96px);
+}
+.crumbs a { color: var(--gris-clair); font-weight: 500; }
+.crumbs a::before { content: "‹ "; }
+.page-title { margin-top: 20px; font-size: clamp(2.25rem, 6vw, 5rem); font-weight: 800; line-height: 1; letter-spacing: -0.01em; view-transition-name: page-title; }
+.page-meta { margin-top: 16px; font-size: 1.1875rem; color: #F08A5D; font-weight: 600; }
+.page-lede { margin-top: 24px; max-width: 60ch; font-size: 1.25rem; color: var(--gris-clair); }
+.intro-lg { font-size: 1.3125rem; color: var(--anthracite); margin-top: 0; }
+.back-links { margin-top: 16px; color: var(--acier); }
+.mt { margin-top: 40px; }
+
+/* Galerie */
+.gallery { list-style: none; padding: 0; margin: 48px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+.gallery li:first-child { grid-column: 1 / -1; }
+.g-item { display: block; width: 100%; padding: 0; border: 0; background: var(--beton-ligne); cursor: zoom-in; }
+.g-item img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.gallery li:first-child .g-item img { aspect-ratio: 16 / 9; }
+
+.lightbox { max-width: min(1200px, 94vw); max-height: 92dvh; padding: 0; border: 0; background: transparent; overflow: visible; }
+.lightbox::backdrop { background: rgb(15 17 19 / .9); }
+.lightbox img { display: block; max-width: 100%; max-height: 82dvh; object-fit: contain; margin: 0 auto; }
+.lightbox form { text-align: center; margin-top: 12px; }
+.lb-close { min-height: 44px; padding: 8px 20px; font: inherit; font-weight: 600; color: var(--clair); background: none; border: 2px solid var(--clair); border-radius: 2px; cursor: pointer; }
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox[open] { animation: zoom .25s ease-out; }
+  .lightbox[open]::backdrop { animation: apparition .25s ease-out; }
+}
+@keyframes zoom { from { opacity: 0; transform: scale(.96); } }
+
+/* Cartes de réalisations (pages métiers) */
+.cards { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 32px; }
+.card { display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: inherit; }
+.card img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: 8px; transition: filter .25s; }
+.card:hover img { filter: brightness(1.08); }
+.card-name { font-size: 1.375rem; font-weight: 700; font-stretch: var(--large); line-height: 1.2; }
+.card:hover .card-name { text-decoration: underline; text-underline-offset: 6px; }
+.card-place { color: var(--gris-clair); }
+
+.other-trades { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 12px; }
+.other-trades a { display: inline-flex; min-height: 44px; align-items: center; padding: 8px 18px; border: 2px solid var(--anthracite); text-decoration: none; font-weight: 600; border-radius: 2px; }
+.other-trades a:hover { background: var(--anthracite); color: var(--clair); }
+.cta-band .recruit { align-items: center; }
+
+/* Transitions douces entre les pages (navigateurs compatibles) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: .2s ease-in both sortie; }
+  ::view-transition-new(root) { animation: .3s ease-out both entree; }
+}
+@keyframes sortie { to { opacity: 0; } }
+@keyframes entree { from { opacity: 0; transform: translateY(12px); } }

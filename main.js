@@ -31,3 +31,19 @@
   new ResizeObserver(layout).observe(row);
   document.fonts?.ready.then(layout);
 })();
+
+// Galerie : agrandir une photo
+(function () {
+  const box = document.querySelector('.lightbox');
+  if (!box) return;
+  const img = box.querySelector('img');
+  document.querySelectorAll('.g-item').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const thumb = btn.querySelector('img');
+      img.src = btn.dataset.full;
+      img.alt = thumb.alt;
+      box.showModal();
+    });
+  });
+  box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+})();
