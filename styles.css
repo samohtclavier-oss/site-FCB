@@ -156,15 +156,17 @@ a { color: inherit; }
 /* Réalisations */
 .projects { list-style: none; margin: 48px 0 0; padding: 0; border-top: 1px solid #454B50; }
 .projects li {
-  display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, 1fr);
-  gap: 8px 24px; align-items: baseline;
+  display: grid; grid-template-columns: 200px minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px 32px; align-items: center;
   padding: 26px 0; border-bottom: 1px solid #454B50;
 }
+.p-img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; display: block; background: var(--anthracite-2); }
 .p-name { font-size: clamp(1.25rem, 2.4vw, 1.875rem); font-weight: 700; font-stretch: var(--large); line-height: 1.15; }
 .p-place { font-size: 1.125rem; }
 .p-type { color: var(--gris-clair); }
 @media (max-width: 720px) {
   .projects li { grid-template-columns: 1fr; gap: 2px; }
+  .p-img { margin-bottom: 14px; }
 }
 
 /* Entreprise */
