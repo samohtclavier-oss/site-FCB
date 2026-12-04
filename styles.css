@@ -104,10 +104,16 @@ a { color: inherit; }
 }
 .hero-title {
   font-weight: 800;
-  font-size: clamp(2.75rem, 9.2vw, 8.25rem);
-  line-height: .95;
+  margin-top: clamp(20px, 3vw, 32px);
+  font-size: clamp(1.75rem, 4.4vw, 3.75rem);
+  line-height: 1;
   letter-spacing: -0.015em;
 }
+.hero-brand { font-weight: 800; font-stretch: var(--large); line-height: .82; letter-spacing: -0.02em; }
+.hero-brand .line { display: block; overflow: clip; font-size: clamp(5rem, 23vw, 20rem); }
+.hero-brand .line > span { display: inline-block; }
+.hero-brand-sub { display: block; margin-top: .35em; font-size: clamp(1.125rem, 2.4vw, 1.75rem); font-weight: 700; letter-spacing: .02em; color: var(--gris-clair); }
+.hero-title { font-weight: 800; font-stretch: var(--large); }
 .hero-title .line { display: block; overflow: clip; padding-bottom: .04em; }
 .hero-title .line > span { display: inline-block; }
 .hero-title .line:last-child { color: #F08A5D; }
@@ -128,10 +134,12 @@ a { color: inherit; }
 
 /* Chargement : une seule séquence, le titre monte de son coffrage */
 @media (prefers-reduced-motion: no-preference) {
-  .hero-title .line > span { animation: decoffrage .9s cubic-bezier(.2, .7, .1, 1) both; }
-  .hero-title .line:nth-child(2) > span { animation-delay: .12s; }
-  .hero-title .line:nth-child(3) > span { animation-delay: .24s; }
-  .hero-foot, .facts { animation: apparition .8s .5s ease-out both; }
+  .hero-brand .line > span { animation: decoffrage 1s cubic-bezier(.2, .7, .1, 1) both; }
+  .hero-brand-sub { animation: apparition .8s .3s ease-out both; }
+  .hero-title .line > span { animation: decoffrage .9s cubic-bezier(.2, .7, .1, 1) both; animation-delay: .35s; }
+  .hero-title .line:nth-child(2) > span { animation-delay: .45s; }
+  .hero-title .line:nth-child(3) > span { animation-delay: .55s; }
+  .hero-foot, .facts { animation: apparition .8s .7s ease-out both; }
 }
 @keyframes decoffrage { from { transform: translateY(105%); } }
 @keyframes apparition { from { opacity: 0; } }
