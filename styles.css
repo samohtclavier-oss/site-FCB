@@ -352,7 +352,7 @@ a { color: inherit; }
   background: var(--anthracite-2); border-bottom: 3px solid transparent;
   transition: border-color .3s;
 }
-.rail-photo img {
+.rail-photo img, .rail--galerie .g-item img {
   display: block; width: 100%; height: 100%; object-fit: cover;
   transform: translateX(var(--decal, 0px)) scale(1.12);
   transition: scale .6s cubic-bezier(.2, .7, .2, 1), filter .3s;
@@ -361,14 +361,23 @@ a { color: inherit; }
 .rail-nom { font-size: clamp(1.25rem, 2vw, 1.625rem); font-weight: 700; font-stretch: var(--large); line-height: 1.15; }
 .rail-lieu { color: var(--gris-clair); }
 .rail-carte a:hover .rail-photo, .rail-carte a:focus-visible .rail-photo { border-color: var(--orange); }
-.rail-carte a:hover .rail-photo img { scale: 1.06; filter: brightness(1.08); }
+.rail-carte a:hover .rail-photo img, .rail--galerie .g-item img { scale: 1.06; filter: brightness(1.08); }
 .rail-carte a:hover .rail-nom { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 
 /* Mode animé (ajouté par main.js) */
-.rail-anim .rail { overflow: hidden; scroll-snap-type: none; cursor: grab; touch-action: pan-y; user-select: none; }
-.rail-anim .rail.saisi { cursor: grabbing; }
+.rail.rail-anim { overflow: hidden; scroll-snap-type: none; cursor: grab; touch-action: pan-y; user-select: none; }
+.rail.rail-anim.saisi { cursor: grabbing; }
 .rail-anim .rail-piste { will-change: transform; }
-.rail-anim .rail {
+.rail.rail-anim {
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
           mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
 }
+
+/* Pages réalisations : grandes photos en bande */
+.rail--galerie { margin-top: 48px; }
+.rail--galerie .rail-carte { width: clamp(280px, 48vw, 760px); }
+.rail--galerie .g-item { display: block; width: 100%; padding: 0; border: 0; overflow: hidden; aspect-ratio: 3 / 2; background: var(--beton-ligne); cursor: zoom-in; }
+.rail--galerie .g-item img { aspect-ratio: auto; }
+.rail--galerie .g-item:hover img { scale: 1.05; filter: brightness(1.06); }
+.rail.rail-anim .g-item { cursor: zoom-in; }
+.rail.rail-anim.saisi .g-item { cursor: grabbing; }
