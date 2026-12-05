@@ -153,7 +153,8 @@ document.querySelectorAll('[data-rail]').forEach((rail) => {
   // Clavier : la carte qui reçoit le focus vient se placer à l'écran
   rail.addEventListener('focusin', (e) => {
     const li = e.target.closest('.rail-carte');
-    if (!li) return;
+    // Seulement au clavier : un clic à la souris ne doit pas déplacer la bande sous le curseur
+    if (!li || !e.target.matches(':focus-visible')) return;
     survol = true; vitesse = 0; elan = 0;
     x = -(li.offsetLeft - originaux[0].offsetLeft);
   });
