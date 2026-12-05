@@ -49,7 +49,7 @@
 })();
 
 // Bandes de photos (accueil et pages réalisations) : défilent seules en boucle,
-// accélèrent avec le défilement de la page, ralentissent au survol,
+// avancent à la molette quand la souris est dessus, ralentissent au survol,
 // et se font glisser à la souris ou au doigt.
 document.querySelectorAll('[data-rail]').forEach((rail) => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; // défilement manuel classique
@@ -72,9 +72,9 @@ document.querySelectorAll('[data-rail]').forEach((rail) => {
   }
 
   const VITESSE = 45;          // px par seconde, en continu
-  let x = 0, largeur = 1, vitesse = VITESSE, elan = 0;
+  let x = 0, largeur = 1, vitesse = VITESSE, elan = 0, pousse = 0;
   let survol = false, saisie = null, glisse = false;
-  let dernierScroll = scrollY, dernierT = performance.now();
+  let dernierT = performance.now();
   let visible = true, raf = null;
 
   function mesurer() {
@@ -91,6 +91,8 @@ document.querySelectorAll('[data-rail]').forEach((rail) => {
       vitesse += (cible - vitesse) * Math.min(1, dt * 4);
       x -= (vitesse + elan) * dt;
       elan *= Math.pow(0.04, dt); // l'élan retombe en douceur
+      const pas = pousse * Math.min(1, dt * 10); // la molette est appliquée en douceur
+      x -= pas; pousse -= pas;
     }
     x = ((x % largeur) - largeur) % largeur; // reste entre -largeur et 0
     piste.style.transform = `translate3d(${x}px,0,0)`;
@@ -105,13 +107,6 @@ document.querySelectorAll('[data-rail]').forEach((rail) => {
     }
     raf = visible ? requestAnimationFrame(boucle) : null;
   }
-
-  // Le défilement de la page donne un coup d'accélérateur à la bande
-  addEventListener('scroll', () => {
-    const d = scrollY - dernierScroll;
-    dernierScroll = scrollY;
-    if (visible) elan = Math.max(-1200, Math.min(1200, elan + d * 6));
-  }, { passive: true });
 
   rail.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') survol = true; });
   rail.addEventListener('pointerleave', () => { survol = false; });
@@ -143,11 +138,16 @@ document.querySelectorAll('[data-rail]').forEach((rail) => {
   // Un glisser ne doit pas ouvrir le lien ni agrandir la photo
   rail.addEventListener('click', (e) => { if (glisse) { e.preventDefault(); e.stopPropagation(); glisse = false; } }, true);
 
-  // Molette / pavé tactile horizontal
-  rail.addEventListener('wheel', (e) => {
-    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+  // Molette : dans la zone de la bande (sur l'accueil, toute la case « Réalisations récentes »),
+  // elle fait défiler les photos et non la page.
+  const zone = rail.closest('[data-rail-zone]') || rail;
+  zone.addEventListener('wheel', (e) => {
+    if (e.ctrlKey) return; // laisser le zoom du navigateur
+    const unite = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerWidth : 1;
+    const d = (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * unite;
+    if (!d) return;
     e.preventDefault();
-    x -= e.deltaX;
+    pousse += d;
   }, { passive: false });
 
   // Clavier : la carte qui reçoit le focus vient se placer à l'écran
