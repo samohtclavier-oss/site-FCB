@@ -73,7 +73,7 @@ img { max-width: 100%; }
 .site-nav.is-wide .menu-btn { display: none; }
 .site-nav.is-wide .site-menu { display: flex; align-items: center; gap: 30px; }
 
-/* Héros de l'accueil : grand aplat jaune, la grue pose un panneau */
+/* Héros de l'accueil : grand aplat jaune, la grue pose les murs du dernier étage */
 .hero { background: var(--jaune); color: var(--noir); overflow: hidden; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(24px, 4vw, 56px); align-items: end; padding-top: clamp(40px, 6vw, 80px); }
 .hero-texte { padding-bottom: clamp(40px, 6vw, 80px); }
@@ -94,9 +94,13 @@ img { max-width: 100%; }
 /* Animations du héros */
 @media (prefers-reduced-motion: no-preference) {
   .etage { transform-box: fill-box; transform-origin: 50% 100%; animation: monte .7s var(--ease) both; animation-delay: calc(var(--i) * .12s + .1s); }
-  .cable { transform-box: fill-box; transform-origin: 50% 0; animation: cable 7s ease-in-out 1.2s infinite both; }
-  .crochet { animation: crochet 7s ease-in-out 1.2s infinite both; }
-  .panneau { animation: panneau 7s ease-in-out 1.2s infinite both; }
+  .chariot { animation: chariot 20s ease-in-out 1.2s infinite both; }
+  .cable { transform-box: fill-box; transform-origin: 50% 0; animation: cable 20s ease-in-out 1.2s infinite both; }
+  .crochet { animation: crochet 20s ease-in-out 1.2s infinite both; }
+  .mur-1 { animation: mur-1 20s ease-in-out 1.2s infinite both; }
+  .mur-2 { animation: mur-2 20s ease-in-out 1.2s infinite both; }
+  .mur-3 { animation: mur-3 20s ease-in-out 1.2s infinite both; }
+  .mur-4 { animation: mur-4 20s ease-in-out 1.2s infinite both; }
   .balise { animation: balise 1.6s steps(1) infinite; }
   .hero-brand, .hero-title, .hero-lede, .actions { animation: apparition .8s var(--ease) both; }
   .hero-title { animation-delay: .12s; }
@@ -104,9 +108,14 @@ img { max-width: 100%; }
   .actions { animation-delay: .28s; }
 }
 @keyframes monte { from { transform: scaleY(0); opacity: 0; } }
-@keyframes cable { 0%, 8% { transform: scaleY(.2); } 45%, 62% { transform: scaleY(1); } 92%, 100% { transform: scaleY(.2); } }
-@keyframes crochet { 0%, 8% { transform: translateY(-110px); } 45%, 62% { transform: translateY(0); } 92%, 100% { transform: translateY(-110px); } }
-@keyframes panneau { 0% { transform: translateY(-110px); opacity: 0; } 4% { opacity: 1; } 8% { transform: translateY(-110px); } 45% { transform: translateY(0); } 88% { opacity: 1; transform: translateY(0); } 96%, 100% { opacity: 0; transform: translateY(0); } }
+/* La grue pose les quatre murs du dernier étage, de gauche à droite ; ils restent jusqu'à ce que l'étage soit fini */
+@keyframes chariot { 0% { transform: translateX(-180px); } 4% { transform: translateX(-180px); } 22% { transform: translateX(-180px); } 26% { transform: translateX(-90px); } 44% { transform: translateX(-90px); } 48% { transform: translateX(0px); } 66% { transform: translateX(0px); } 70% { transform: translateX(85px); } 88% { transform: translateX(85px); } 97%, 100% { transform: translateX(-180px); } }
+@keyframes cable { 0%, 5% { transform: scaleY(.2); } 14%, 16% { transform: scaleY(1); } 22%, 27% { transform: scaleY(.2); } 36%, 38% { transform: scaleY(1); } 44%, 49% { transform: scaleY(.2); } 58%, 60% { transform: scaleY(1); } 66%, 71% { transform: scaleY(.2); } 80%, 82% { transform: scaleY(1); } 82%, 100% { transform: scaleY(.2); } }
+@keyframes crochet { 0%, 5% { transform: translateY(-110px); } 14%, 16% { transform: translateY(0); } 22%, 27% { transform: translateY(-110px); } 36%, 38% { transform: translateY(0); } 44%, 49% { transform: translateY(-110px); } 58%, 60% { transform: translateY(0); } 66%, 71% { transform: translateY(-110px); } 80%, 82% { transform: translateY(0); } 82%, 100% { transform: translateY(-110px); } }
+@keyframes mur-1 { 0%, 4% { opacity: 0; transform: translateY(-110px); } 5% { opacity: 1; transform: translateY(-110px); } 14% { transform: translateY(0); } 92% { opacity: 1; transform: translateY(0); } 97%, 100% { opacity: 0; transform: translateY(0); } }
+@keyframes mur-2 { 0%, 26% { opacity: 0; transform: translateY(-110px); } 27% { opacity: 1; transform: translateY(-110px); } 36% { transform: translateY(0); } 92% { opacity: 1; transform: translateY(0); } 97%, 100% { opacity: 0; transform: translateY(0); } }
+@keyframes mur-3 { 0%, 48% { opacity: 0; transform: translateY(-110px); } 49% { opacity: 1; transform: translateY(-110px); } 58% { transform: translateY(0); } 92% { opacity: 1; transform: translateY(0); } 97%, 100% { opacity: 0; transform: translateY(0); } }
+@keyframes mur-4 { 0%, 70% { opacity: 0; transform: translateY(-110px); } 71% { opacity: 1; transform: translateY(-110px); } 80% { transform: translateY(0); } 92% { opacity: 1; transform: translateY(0); } 97%, 100% { opacity: 0; transform: translateY(0); } }
 @keyframes balise { 50% { opacity: .15; } }
 @keyframes apparition { from { opacity: 0; transform: translateY(18px); } }
 
