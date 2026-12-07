@@ -381,3 +381,37 @@ a { color: inherit; }
 .rail--galerie .g-item:hover img { scale: 1.05; filter: brightness(1.06); }
 .rail.rail-anim .g-item { cursor: zoom-in; }
 .rail.rail-anim.saisi .g-item { cursor: grabbing; }
+
+/* Formulaire : anti-spam invisible, mention données, message d'envoi */
+.piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-note { grid-column: 1 / -1; font-size: .9375rem; color: var(--acier); }
+.form-statut { grid-column: 1 / -1; font-weight: 600; }
+.form-statut:empty { display: none; }
+.form-statut[data-type="ok"] { color: #166534; }
+.form-statut[data-type="erreur"] { color: #B42318; }
+.quote .btn:disabled { opacity: .6; cursor: progress; }
+
+/* Pied de page complet */
+.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 32px 40px; }
+.footer-brand { font-size: 1.125rem; margin-bottom: 8px; }
+.footer-h { font-size: .8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--clair); margin-bottom: 12px; font-stretch: normal; }
+.footer-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.footer-grid a, .lien-cookies { display: inline-block; padding-block: 8px; min-height: 44px; color: var(--gris-clair); text-decoration: none; }
+.footer-grid a:hover, .lien-cookies:hover { color: var(--clair); text-decoration: underline; }
+.lien-cookies { font: inherit; background: none; border: 0; padding-inline: 0; cursor: pointer; text-align: left; }
+.lien-cookies[hidden] { display: none; }
+.footer-bas { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--anthracite-2); font-size: .875rem; }
+
+/* Bandeau cookies : Refuser et Accepter ont le même poids */
+.cookies { position: fixed; inset: auto 0 0 0; z-index: 50; background: var(--anthracite); color: var(--clair); border-top: 3px solid var(--orange); padding-block: 18px; }
+.cookies[hidden] { display: none; }
+.cookies-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+.cookies p { max-width: 70ch; font-size: .9375rem; }
+.cookies a { color: var(--clair); }
+.cookies-actions { display: flex; gap: 12px; }
+.cookies-actions .btn { min-width: 128px; background: transparent; }
+.cookies-actions .btn:hover { background: var(--clair); color: var(--anthracite); }
+
+/* Pages texte */
+.page-text h2 + p { margin-top: 8px; }
+.page-text code { font-size: .9em; }

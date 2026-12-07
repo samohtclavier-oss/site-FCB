@@ -1,3 +1,117 @@
+// ============================================================
+// RÉGLAGES DU SITE : à modifier ici uniquement (voir GUIDE.md)
+// ============================================================
+const REGLAGES = {
+  // Identifiant Google Analytics 4 (commence par « G- »). Tant qu'il vaut
+  // G-XXXXXXXXXX, aucun suivi n'est chargé et le bandeau cookies ne s'affiche pas.
+  googleAnalytics: 'G-XXXXXXXXXX',
+  // Durée pendant laquelle le choix du visiteur est gardé (recommandation CNIL : 6 mois).
+  dureeChoixJours: 182,
+  // Coordonnées affichées si l'envoi du formulaire échoue.
+  telephone: '03 21 54 10 11',
+  email: 'contact@fcbconstructions.fr',
+};
+
+// Mesure d'audience : Google Analytics chargé seulement après « Accepter ».
+(function () {
+  const id = REGLAGES.googleAnalytics;
+  if (!/^G-[A-Z0-9]+$/.test(id) || id === 'G-XXXXXXXXXX') return;
+
+  const CLE = 'fcb-cookies';
+  const liens = document.querySelectorAll('[data-cookies]');
+  liens.forEach((b) => { b.hidden = false; });
+
+  function lireChoix() {
+    try {
+      const c = JSON.parse(localStorage.getItem(CLE));
+      if (c && Date.now() - c.date < REGLAGES.dureeChoixJours * 864e5) return c.choix;
+    } catch (e) { /* stockage indisponible : on redemande */ }
+    return null;
+  }
+  function garderChoix(choix) {
+    try { localStorage.setItem(CLE, JSON.stringify({ choix, date: Date.now() })); } catch (e) {}
+  }
+  function chargerGA() {
+    if (window.gtag) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', id);
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    document.head.append(s);
+  }
+  function effacerCookiesGA() {
+    const domaines = ['', location.hostname, '.' + location.hostname.replace(/^www\./, '')];
+    document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => n.startsWith('_ga'))
+      .forEach((n) => domaines.forEach((d) => {
+        document.cookie = `${n}=; Max-Age=0; path=/${d ? '; domain=' + d : ''}`;
+      }));
+  }
+
+  let bandeau = null;
+  function afficherBandeau() {
+    if (bandeau) { bandeau.hidden = false; bandeau.querySelector('button').focus(); return; }
+    bandeau = document.createElement('section');
+    bandeau.className = 'cookies';
+    bandeau.setAttribute('aria-label', 'Cookies');
+    bandeau.innerHTML = `
+      <div class="wrap cookies-row">
+        <p>Nous aimerions mesurer l'audience du site avec Google Analytics. Ces cookies ne sont déposés qu'avec votre accord.
+        <a href="politique-confidentialite.html">En savoir plus</a></p>
+        <div class="cookies-actions">
+          <button class="btn btn-ghost" type="button" data-choix="non">Refuser</button>
+          <button class="btn btn-ghost" type="button" data-choix="oui">Accepter</button>
+        </div>
+      </div>`;
+    bandeau.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-choix]');
+      if (!b) return;
+      garderChoix(b.dataset.choix);
+      if (b.dataset.choix === 'oui') chargerGA(); else effacerCookiesGA();
+      bandeau.hidden = true;
+    });
+    document.body.append(bandeau);
+  }
+
+  liens.forEach((b) => b.addEventListener('click', afficherBandeau));
+  const choix = lireChoix();
+  if (choix === 'oui') chargerGA();
+  else if (choix === null) afficherBandeau();
+})();
+
+// Formulaire de devis : envoi par Formspree sans quitter la page.
+(function () {
+  const form = document.querySelector('form.quote');
+  if (!form) return;
+  const statut = form.querySelector('.form-statut');
+  const bouton = form.querySelector('button[type="submit"]');
+  const secours = `Vous pouvez aussi nous appeler au ${REGLAGES.telephone} ou écrire à ${REGLAGES.email}.`;
+  function dire(texte, type) { statut.textContent = texte; statut.dataset.type = type; }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (form.action.includes('VOTRE_ID_FORMSPREE')) {
+      dire(`Le formulaire n'est pas encore relié à notre messagerie. ${secours}`, 'erreur');
+      return;
+    }
+    bouton.disabled = true;
+    dire('Envoi en cours…', 'attente');
+    try {
+      const rep = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!rep.ok) throw new Error(rep.status);
+      form.reset();
+      dire('Merci, votre demande est bien envoyée. Nous vous répondons sous 3 jours à une semaine.', 'ok');
+      if (window.gtag) gtag('event', 'generate_lead', { form: 'devis' });
+    } catch (err) {
+      dire(`L'envoi n'a pas abouti. ${secours}`, 'erreur');
+    } finally {
+      bouton.disabled = false;
+    }
+  });
+})();
+
 // Menu : en ligne quand il tient dans l'en-tête, en popover sinon.
 (function () {
   const nav = document.querySelector('.site-nav');
