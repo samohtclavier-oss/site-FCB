@@ -10,5 +10,5 @@ Le mode d'emploi complet (modifier un texte, ajouter une réalisation, brancher 
 - Formulaire de devis : remplacer `VOTRE_ID_FORMSPREE` dans `index.html` (GUIDE.md, 1a).
 - Google Analytics : remplacer `G-XXXXXXXXXX` en haut de `main.js` (GUIDE.md, 1b).
 - Domaine fcbconstructions.fr : zone DNS puis réglage GitHub Pages (GUIDE.md, 1c).
-- Photos : elles sont pour l'instant chargées depuis l'ancien site (sas-fcb.com). Les copier dans le dépôt avant de fermer l'ancien site.
+- Photos : le site utilise des illustrations dessinées ; des photos de chantier pourront les remplacer (GUIDE.md, partie 4).
 - Relire les textes des pages métiers (rédigés à partir des activités générales du gros œuvre).

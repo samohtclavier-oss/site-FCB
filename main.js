@@ -112,6 +112,30 @@ const REGLAGES = {
   });
 })();
 
+// Chiffres clés : ils défilent jusqu'à leur valeur quand ils apparaissent à l'écran.
+(function () {
+  const chiffres = document.querySelectorAll('[data-compte]');
+  if (!chiffres.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const format = (n) => n.toLocaleString('fr-FR').replace(/ /g, ' ');
+  const obs = new IntersectionObserver((entrees) => {
+    entrees.forEach(({ isIntersecting, target }) => {
+      if (!isIntersecting) return;
+      obs.unobserve(target);
+      const fin = Number(target.dataset.compte);
+      const debut = fin > 3000 ? 0 : fin - 45; // une année part de quelques décennies plus tôt
+      const annee = fin <= 3000;
+      const t0 = performance.now(), duree = 1400;
+      (function pas(t) {
+        const p = Math.min(1, (t - t0) / duree);
+        const v = Math.round(debut + (fin - debut) * (1 - Math.pow(1 - p, 3)));
+        target.textContent = annee ? String(v) : format(v);
+        if (p < 1) requestAnimationFrame(pas);
+      })(t0);
+    });
+  }, { threshold: 0.6 });
+  chiffres.forEach((el) => obs.observe(el));
+})();
+
 // Menu : en ligne quand il tient dans l'en-tête, en popover sinon.
 (function () {
   const nav = document.querySelector('.site-nav');

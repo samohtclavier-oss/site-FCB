@@ -41,13 +41,17 @@ Les coordonnées (téléphone, e-mail, adresse) apparaissent sur plusieurs pages
    - le titre de l'onglet (`<title>`, 60 caractères maximum) et la description (`<meta name="description">`, 155 caractères maximum), ainsi que les lignes `og:` qui les répètent ;
    - l'adresse dans `canonical` et `og:url` ;
    - le titre de la page, le type, la commune et le texte ;
-   - les photos : chaque photo est une ligne `<li class="rail-carte">…</li>` ; mettez l'adresse de l'image dans `data-full` et `src`, et décrivez la photo dans `alt`.
-3. Sur l'accueil (`index.html`), dans la section « Réalisations récentes », copiez un bloc `<li class="rail-carte">…</li>` et adaptez le lien, la photo et les textes.
+   - l'illustration du haut de page (`<figure class="page-illus">`) : choisissez un fichier du dossier `illustrations/` ou une photo (voir la partie 4).
+3. Sur l'accueil (`index.html`), dans la section « Réalisations récentes », copiez un bloc `<li class="rail-carte">…</li>` et adaptez le lien, l'illustration et les textes.
 4. Ajoutez la page dans `sitemap.xml` (copiez une ligne `<url>`).
 
-## 4. Ajouter des photos
-Déposez les images dans un dossier `photos/` du dépôt (« Add file » → « Upload files »), au format JPG, environ 1 600 px de large et moins de 400 Ko. Utilisez ensuite `photos/nom-de-la-photo.jpg` comme adresse.
-Aujourd'hui, les photos sont chargées depuis l'ancien site sas-fcb.com : **copiez-les dans le dépôt avant de fermer l'ancien site**, sinon elles disparaîtront.
+## 4. Illustrations et photos
+Le site utilise des illustrations dessinées (dossier `illustrations/`, une par type de projet) à la place des photos. Pour mettre une vraie photo de chantier :
+1. Déposez l'image dans un dossier `photos/` du dépôt (« Add file » → « Upload files »), au format JPG, environ 1 600 px de large et moins de 400 Ko.
+2. Dans la page, remplacez `illustrations/nom.svg` par `photos/nom-de-la-photo.jpg` et décrivez la photo dans l'attribut `alt`.
+Les photos doivent appartenir à FCB ou être utilisées avec l'accord de leur auteur.
+
+L'image affichée quand on partage le site sur les réseaux est `og-image.png` (1200 × 630 px) : remplacez-la par une photo du même format si vous le souhaitez.
 
 ## 5. Suivre le référencement
 - Déclarez le site dans [Google Search Console](https://search.google.com/search-console) (propriété « Domaine » fcbconstructions.fr, validation par un enregistrement DNS TXT), puis envoyez `https://www.fcbconstructions.fr/sitemap.xml`.
