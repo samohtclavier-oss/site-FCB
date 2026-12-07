@@ -94,19 +94,19 @@ img { max-width: 100%; }
 /* Animations du héros */
 @media (prefers-reduced-motion: no-preference) {
   .etage { transform-box: fill-box; transform-origin: 50% 100%; animation: monte .7s var(--ease) both; animation-delay: calc(var(--i) * .12s + .1s); }
-  .chariot { animation: chariot 30s ease-in-out 1.2s infinite both; }
-  .crochet { animation: crochet 30s ease-in-out 1.2s infinite both; }
-  .mur-1 { animation: mur-1 30s ease-in-out 1.2s infinite both; }
-  .mur-2 { animation: mur-2 30s ease-in-out 1.2s infinite both; }
-  .mur-3 { animation: mur-3 30s ease-in-out 1.2s infinite both; }
-  .mur-4 { animation: mur-4 30s ease-in-out 1.2s infinite both; }
-  .dalle-1 { animation: dalle-1 30s ease-in-out 1.2s infinite both; }
-  .dalle-2 { animation: dalle-2 30s ease-in-out 1.2s infinite both; }
-  .attentes { animation: attentes 30s ease-in-out 1.2s infinite both; }
-  .fini { animation: fini 30s ease-in-out 1.2s infinite both; }
-  .eclat { animation: eclat 30s ease-in-out 1.2s infinite both; }
-  .cable { transform-box: fill-box; transform-origin: 50% 0; animation: cable 30s ease-in-out 1.2s infinite both; }
-  .etincelles path { transform-box: fill-box; transform-origin: center; animation: etincelles 30s ease-out 1.2s infinite both; }
+  .chariot { animation: chariot 30s ease-in-out 1.2s 1 both; }
+  .crochet { animation: crochet 30s ease-in-out 1.2s 1 both; }
+  .mur-1 { animation: mur-1 30s ease-in-out 1.2s 1 both; }
+  .mur-2 { animation: mur-2 30s ease-in-out 1.2s 1 both; }
+  .mur-3 { animation: mur-3 30s ease-in-out 1.2s 1 both; }
+  .mur-4 { animation: mur-4 30s ease-in-out 1.2s 1 both; }
+  .dalle-1 { animation: dalle-1 30s ease-in-out 1.2s 1 both; }
+  .dalle-2 { animation: dalle-2 30s ease-in-out 1.2s 1 both; }
+  .attentes { animation: attentes 30s ease-in-out 1.2s 1 both; }
+  .fini { animation: fini 30s ease-in-out 1.2s 1 both; }
+  .eclat { animation: eclat 30s ease-in-out 1.2s 1 both; }
+  .cable { transform-box: fill-box; transform-origin: 50% 0; animation: cable 30s ease-in-out 1.2s 1 both; }
+  .etincelles path { transform-box: fill-box; transform-origin: center; animation: etincelles 30s ease-out 1.2s 1 both; }
   .fini, .eclat { opacity: 0; }
   .balise { animation: balise 1.6s steps(1) infinite; }
   .hero-brand, .hero-title, .hero-lede, .actions { animation: apparition .8s var(--ease) both; }
@@ -115,18 +115,19 @@ img { max-width: 100%; }
   .actions { animation-delay: .28s; }
 }
 @keyframes monte { from { transform: scaleY(0); opacity: 0; } }
-/* La grue pose les quatre murs du dernier étage puis les deux dalles du plancher ; un éclat marque la fin et l'étage prend l'aspect des autres */
+/* Joué une seule fois : la grue pose les quatre murs puis les deux dalles, un éclat marque la fin,
+   l'étage prend l'aspect des autres et reste ainsi ; la grue revient au repos et s'arrête */
 @keyframes chariot { 0% { transform: translateX(-180px); } 0% { transform: translateX(-180px); } 3% { transform: translateX(-180px); } 14% { transform: translateX(-180px); } 17% { transform: translateX(-90px); } 28% { transform: translateX(-90px); } 31% { transform: translateX(0px); } 42% { transform: translateX(0px); } 45% { transform: translateX(85px); } 56% { transform: translateX(85px); } 59% { transform: translateX(-143px); } 70% { transform: translateX(-143px); } 73% { transform: translateX(43px); } 90% { transform: translateX(43px); } 98%, 100% { transform: translateX(-180px); } }
-@keyframes cable { 0%, 4% { transform: scaleY(.2); } 10%, 11% { transform: scaleY(1.0); } 14%, 18% { transform: scaleY(.2); } 24%, 25% { transform: scaleY(1.0); } 28%, 32% { transform: scaleY(.2); } 38%, 39% { transform: scaleY(1.0); } 42%, 46% { transform: scaleY(.2); } 52%, 53% { transform: scaleY(1.0); } 56%, 60% { transform: scaleY(.2); } 66%, 67% { transform: scaleY(0.899); } 70%, 74% { transform: scaleY(.2); } 80%, 81% { transform: scaleY(0.899); } 84%, 100% { transform: scaleY(.2); } }
-@keyframes crochet { 0%, 4% { transform: translateY(-110px); } 10%, 11% { transform: translateY(0px); } 14%, 18% { transform: translateY(-110px); } 24%, 25% { transform: translateY(0px); } 28%, 32% { transform: translateY(-110px); } 38%, 39% { transform: translateY(0px); } 42%, 46% { transform: translateY(-110px); } 52%, 53% { transform: translateY(0px); } 56%, 60% { transform: translateY(-110px); } 66%, 67% { transform: translateY(-14px); } 70%, 74% { transform: translateY(-110px); } 80%, 81% { transform: translateY(-14px); } 84%, 100% { transform: translateY(-110px); } }
-@keyframes mur-1 { 0%, 3% { opacity: 0; transform: translateY(-110px); } 4% { opacity: 1; transform: translateY(-110px); } 10% { transform: translateY(0); } 89% { opacity: 1; transform: translateY(0); } 90%, 100% { opacity: 0; transform: translateY(0); } }
-@keyframes mur-2 { 0%, 17% { opacity: 0; transform: translateY(-110px); } 18% { opacity: 1; transform: translateY(-110px); } 24% { transform: translateY(0); } 89% { opacity: 1; transform: translateY(0); } 90%, 100% { opacity: 0; transform: translateY(0); } }
-@keyframes mur-3 { 0%, 31% { opacity: 0; transform: translateY(-110px); } 32% { opacity: 1; transform: translateY(-110px); } 38% { transform: translateY(0); } 89% { opacity: 1; transform: translateY(0); } 90%, 100% { opacity: 0; transform: translateY(0); } }
-@keyframes mur-4 { 0%, 45% { opacity: 0; transform: translateY(-110px); } 46% { opacity: 1; transform: translateY(-110px); } 52% { transform: translateY(0); } 89% { opacity: 1; transform: translateY(0); } 90%, 100% { opacity: 0; transform: translateY(0); } }
-@keyframes dalle-1 { 0%, 59% { opacity: 0; transform: translateY(-110px); } 60% { opacity: 1; transform: translateY(-110px); } 66% { transform: translateY(0); } 89% { opacity: 1; transform: translateY(0); } 90%, 100% { opacity: 0; transform: translateY(0); } }
-@keyframes dalle-2 { 0%, 73% { opacity: 0; transform: translateY(-110px); } 74% { opacity: 1; transform: translateY(-110px); } 80% { transform: translateY(0); } 89% { opacity: 1; transform: translateY(0); } 90%, 100% { opacity: 0; transform: translateY(0); } }
-@keyframes attentes { 0%, 78% { opacity: 1; } 80%, 97% { opacity: 0; } 99.5%, 100% { opacity: 1; } }
-@keyframes fini { 0%, 87.5% { opacity: 0; } 89%, 97% { opacity: 1; } 99.5%, 100% { opacity: 0; } }
+@keyframes cable { 0%, 4% { transform: scaleY(.2); } 10%, 11% { transform: scaleY(0.986); } 14%, 18% { transform: scaleY(.2); } 24%, 25% { transform: scaleY(0.986); } 28%, 32% { transform: scaleY(.2); } 38%, 39% { transform: scaleY(0.986); } 42%, 46% { transform: scaleY(.2); } 52%, 53% { transform: scaleY(0.986); } 56%, 60% { transform: scaleY(.2); } 66%, 67% { transform: scaleY(0.913); } 70%, 74% { transform: scaleY(.2); } 80%, 81% { transform: scaleY(0.913); } 84%, 100% { transform: scaleY(.2); } }
+@keyframes crochet { 0%, 4% { transform: translateY(-110px); } 10%, 11% { transform: translateY(-2px); } 14%, 18% { transform: translateY(-110px); } 24%, 25% { transform: translateY(-2px); } 28%, 32% { transform: translateY(-110px); } 38%, 39% { transform: translateY(-2px); } 42%, 46% { transform: translateY(-110px); } 52%, 53% { transform: translateY(-2px); } 56%, 60% { transform: translateY(-110px); } 66%, 67% { transform: translateY(-12px); } 70%, 74% { transform: translateY(-110px); } 80%, 81% { transform: translateY(-12px); } 84%, 100% { transform: translateY(-110px); } }
+@keyframes mur-1 { 0%, 3% { opacity: 0; transform: translateY(-110px); } 4% { opacity: 1; transform: translateY(-110px); } 10% { transform: translateY(0); } 88% { opacity: 1; transform: translateY(0); } 89%, 100% { opacity: 0; transform: translateY(0); } }
+@keyframes mur-2 { 0%, 17% { opacity: 0; transform: translateY(-110px); } 18% { opacity: 1; transform: translateY(-110px); } 24% { transform: translateY(0); } 88% { opacity: 1; transform: translateY(0); } 89%, 100% { opacity: 0; transform: translateY(0); } }
+@keyframes mur-3 { 0%, 31% { opacity: 0; transform: translateY(-110px); } 32% { opacity: 1; transform: translateY(-110px); } 38% { transform: translateY(0); } 88% { opacity: 1; transform: translateY(0); } 89%, 100% { opacity: 0; transform: translateY(0); } }
+@keyframes mur-4 { 0%, 45% { opacity: 0; transform: translateY(-110px); } 46% { opacity: 1; transform: translateY(-110px); } 52% { transform: translateY(0); } 88% { opacity: 1; transform: translateY(0); } 89%, 100% { opacity: 0; transform: translateY(0); } }
+@keyframes dalle-1 { 0%, 59% { opacity: 0; transform: translateY(-110px); } 60% { opacity: 1; transform: translateY(-110px); } 66% { transform: translateY(0); } 88% { opacity: 1; transform: translateY(0); } 89%, 100% { opacity: 0; transform: translateY(0); } }
+@keyframes dalle-2 { 0%, 73% { opacity: 0; transform: translateY(-110px); } 74% { opacity: 1; transform: translateY(-110px); } 80% { transform: translateY(0); } 88% { opacity: 1; transform: translateY(0); } 89%, 100% { opacity: 0; transform: translateY(0); } }
+@keyframes attentes { 0%, 78% { opacity: 1; } 80%, 100% { opacity: 0; } }
+@keyframes fini { 0%, 87% { opacity: 0; } 88.5%, 100% { opacity: 1; } }
 @keyframes eclat { 0%, 86% { opacity: 0; } 88% { opacity: .85; } 91%, 100% { opacity: 0; } }
 @keyframes etincelles { 0%, 87% { opacity: 0; transform: scale(0) rotate(0deg); } 89% { opacity: 1; transform: scale(1.15) rotate(45deg); } 91% { transform: scale(1) rotate(60deg); } 94%, 100% { opacity: 0; transform: scale(.6) rotate(90deg); } }
 @keyframes balise { 50% { opacity: .15; } }
