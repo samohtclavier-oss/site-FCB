@@ -330,3 +330,28 @@ img { max-width: 100%; }
   .cookies-actions { width: 100%; }
   .cookies-actions .btn { flex: 1; min-width: 0; }
 }
+
+/* Chiffre clé unique */
+.facts-seul { grid-template-columns: minmax(0, 1fr); }
+.facts-seul > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; }
+
+/* Photos de chantier */
+.page-photo { background: var(--noir); }
+.page-photo img { aspect-ratio: 3 / 2; object-fit: cover; }
+
+/* Pages réalisations : grandes photos en bande, agrandissables */
+.rail--galerie { margin-top: 48px; }
+.rail--galerie .rail-carte { width: clamp(280px, 48vw, 760px); }
+.g-item { display: block; width: 100%; padding: 0; border: 4px solid var(--noir); overflow: hidden; aspect-ratio: 3 / 2; background: var(--noir-2); cursor: zoom-in; transition: border-color .3s; }
+.g-item:hover { border-color: var(--jaune); }
+.g-item img { display: block; width: 100%; height: 100%; object-fit: cover; transform: translateX(var(--decal, 0px)) scale(1.1); }
+.lightbox { max-width: min(1200px, 94vw); max-height: 92dvh; padding: 0; border: 0; background: transparent; overflow: visible; }
+.lightbox::backdrop { background: rgb(21 21 21 / .92); }
+.lightbox img { display: block; max-width: 100%; max-height: 82dvh; object-fit: contain; margin: 0 auto; border: 4px solid var(--jaune); }
+.lightbox form { text-align: center; margin-top: 12px; }
+.lb-close { min-height: 44px; padding: 8px 24px; font: inherit; font-weight: 700; color: var(--noir); background: var(--jaune); border: 0; cursor: pointer; }
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox[open] { animation: zoom .25s ease-out; }
+  .lightbox[open]::backdrop { animation: apparition .25s ease-out; }
+}
+@keyframes zoom { from { opacity: 0; transform: scale(.96); } }

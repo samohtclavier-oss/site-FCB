@@ -122,8 +122,8 @@ const REGLAGES = {
       if (!isIntersecting) return;
       obs.unobserve(target);
       const fin = Number(target.dataset.compte);
-      const debut = fin > 3000 ? 0 : fin - 45; // une année part de quelques décennies plus tôt
-      const annee = fin <= 3000;
+      const annee = fin >= 1000 && fin <= 3000; // une année part de quelques décennies plus tôt
+      const debut = annee ? fin - 45 : 0;
       const t0 = performance.now(), duree = 1400;
       (function pas(t) {
         const p = Math.min(1, (t - t0) / duree);
